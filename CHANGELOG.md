@@ -4,6 +4,13 @@ All notable changes to `@worksofadam/agentos-sdk` will be documented in this fil
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- License changed from MIT to Apache-2.0, to match the Ixora platform and
+  CLI. Added the `LICENSE` file, which the published package was missing.
+
 ## [0.8.0] - 2026-09-17
 
 ### Added
