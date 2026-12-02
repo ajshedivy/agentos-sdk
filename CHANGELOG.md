@@ -13,6 +13,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Releases are published from CI with npm trusted publishing, which adds
   provenance once the repository is public. No code changes.
+- Development dependencies upgraded to clear all `npm audit` findings: vitest
+  and `@vitest/coverage-v8` 5, `@arethetypeswrong/cli` 0.18, and patched
+  transitive packages. The published package's runtime dependencies had no
+  findings. CI now tests on Node 22 and 24, because vitest 5 needs Node 22.12
+  or later; Node 18 and 20 are past end-of-life.
 
 ## [0.9.0] - 2026-12-02
 
