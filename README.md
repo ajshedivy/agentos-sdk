@@ -1,6 +1,6 @@
-# @worksofadam/agentos-sdk
+# @ibm/agentos-sdk
 
-[![npm version](https://img.shields.io/npm/v/@worksofadam/agentos-sdk.svg)](https://www.npmjs.com/package/@worksofadam/agentos-sdk)
+[![npm version](https://img.shields.io/npm/v/@ibm/agentos-sdk.svg)](https://www.npmjs.com/package/@ibm/agentos-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
 
@@ -9,7 +9,7 @@ TypeScript SDK for the AgentOS HTTP API. Run agents, teams, and workflows with s
 ## Quick Start
 
 ```typescript
-import { AgentOSClient } from '@worksofadam/agentos-sdk';
+import { AgentOSClient } from '@ibm/agentos-sdk';
 
 const client = new AgentOSClient({
   baseUrl: 'http://localhost:7777', // required
@@ -25,13 +25,13 @@ for await (const event of stream) {
 
 ```bash
 # npm
-npm install @worksofadam/agentos-sdk
+npm install @ibm/agentos-sdk
 
 # yarn
-yarn add @worksofadam/agentos-sdk
+yarn add @ibm/agentos-sdk
 
 # pnpm
-pnpm add @worksofadam/agentos-sdk
+pnpm add @ibm/agentos-sdk
 ```
 
 ## Usage Examples
@@ -525,7 +525,7 @@ The SDK supports multiple file input formats for maximum flexibility:
 ### Supported File Types
 
 ```typescript
-import type { FileInput, Image, Audio, Video, FileType } from '@worksofadam/agentos-sdk';
+import type { FileInput, Image, Audio, Video, FileType } from '@ibm/agentos-sdk';
 
 // FileInput accepts:
 // - string: File path (Node.js only - read into a File for upload)
@@ -569,7 +569,7 @@ const result = await client.agents.run('agent-id', {
 For advanced use cases, use the `normalizeFileInput` utility:
 
 ```typescript
-import { normalizeFileInput } from '@worksofadam/agentos-sdk';
+import { normalizeFileInput } from '@ibm/agentos-sdk';
 
 // Normalize any file input to a FormData-compatible value
 const normalized = normalizeFileInput('/path/to/file.pdf', 'document.pdf');
@@ -605,7 +605,7 @@ import {
   MigrationFailedError,
   RemoteServerUnavailableError,
   UnprocessableEntityError
-} from '@worksofadam/agentos-sdk';
+} from '@ibm/agentos-sdk';
 
 try {
   const result = await client.agents.run('agent-id', {
@@ -696,7 +696,7 @@ import type {
   AgentRunEvent,
   components,
   paths
-} from '@worksofadam/agentos-sdk';
+} from '@ibm/agentos-sdk';
 
 // All resource methods are fully typed
 const result = await client.agents.run('agent-id', {

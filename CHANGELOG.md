@@ -1,13 +1,19 @@
 # Changelog
 
-All notable changes to `@worksofadam/agentos-sdk` will be documented in this file.
+All notable changes to `@ibm/agentos-sdk` will be documented in this file.
+Versions up to 0.8.0 were published as `@worksofadam/agentos-sdk`.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-02
+
 ### Changed
 
+- The package is now published as `@ibm/agentos-sdk`, from the
+  `ixora-ai/agentos-sdk` repository. The API is unchanged: replace
+  `@worksofadam/agentos-sdk` with `@ibm/agentos-sdk` in your imports.
 - License changed from MIT to Apache-2.0, to match the Ixora platform and
   CLI. Added the `LICENSE` file, which the published package was missing.
 
@@ -386,10 +392,11 @@ Initial release of the AgentOS TypeScript SDK.
 - `prepublishOnly` validation hook
 - Node.js 18+ runtime compatibility
 
-[Unreleased]: https://github.com/ajshedivy/agentos-sdk/compare/v0.7.0...HEAD
-[0.7.0]: https://github.com/ajshedivy/agentos-sdk/compare/v0.6.2...v0.7.0
-[0.3.0]: https://github.com/ajshedivy/agentos-sdk/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/ajshedivy/agentos-sdk/compare/v0.1.2...v0.2.0
-[0.1.2]: https://github.com/ajshedivy/agentos-sdk/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/ajshedivy/agentos-sdk/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/ajshedivy/agentos-sdk/releases/tag/v0.1.0
+[Unreleased]: https://github.com/ixora-ai/agentos-sdk/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.8.0...v0.9.0
+[0.7.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.6.2...v0.7.0
+[0.3.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.1.2...v0.2.0
+[0.1.2]: https://github.com/ixora-ai/agentos-sdk/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/ixora-ai/agentos-sdk/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/ixora-ai/agentos-sdk/releases/tag/v0.1.0

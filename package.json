@@ -1,6 +1,6 @@
 {
-  "name": "@worksofadam/agentos-sdk",
-  "version": "0.8.0",
+  "name": "@ibm/agentos-sdk",
+  "version": "0.9.0",
   "description": "TypeScript SDK for AgentOS HTTP API",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -46,11 +46,11 @@
     "api-client",
     "typescript"
   ],
-  "author": "Adam Shedivy",
+  "author": "IBM",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ajshedivy/agentos-sdk.git"
+    "url": "git+https://github.com/ixora-ai/agentos-sdk.git"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.17.0",
