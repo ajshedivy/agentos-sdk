@@ -1,32 +1,67 @@
-name: Publish to npm
+name: Release and Publish to NPM
 
-# To publish a new version:
-# 1. Update version in package.json
-# 2. git tag v1.0.0 && git push origin v1.0.0
+# Push a v<version> tag to release: git tag v0.9.1 && git push origin v0.9.1
+# The workflow checks, builds and publishes @ibm/agentos-sdk, then cuts the
+# GitHub release. See RELEASING.md.
 #
-# Prerequisites:
-# - NPM_TOKEN secret must be configured in repository settings
-# - Token must have publish permission for @worksofadam scope
+# Authentication: npm tries trusted publishing (OIDC, needs id-token: write
+# and npm >= 11.5.1) first, and falls back to the NPM_TOKEN secret. The token
+# publishes the first release, because npm only accepts a trusted publisher
+# for a package that already exists. Once the trusted publisher for this
+# workflow is set on npmjs.com and one release has gone through it, remove the
+# NODE_AUTH_TOKEN line below and delete the NPM_TOKEN secret.
 
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
+
+permissions:
+  contents: write # gh release create
+  id-token: write # npm trusted publishing
 
 jobs:
-  publish:
-    name: Publish Package
+  release:
+    name: Release and Publish
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: 'https://registry.npmjs.org'
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run build
+          node-version: 24
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Use npm 11 (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@^11.5.1
+
+      - name: Set version from tag
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          CURRENT_VERSION=$(node -p "require('./package.json').version")
+          if [ "$TAG_VERSION" != "$CURRENT_VERSION" ]; then
+            npm version "$TAG_VERSION" --no-git-tag-version
+          fi
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
       - run: npm run validate
-      - run: npm publish --access public
+
+      - name: Publish to NPM
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # Runs only after the publish succeeds. An existing release for this tag
+      # makes `gh release create` fail, which surfaces the conflict.
+      - name: Cut GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes
