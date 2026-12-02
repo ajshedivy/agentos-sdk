@@ -57,10 +57,10 @@ gh release view v<version> --json url -q .url
   it, and a moved tag does not re-run the workflow cleanly.
 - **Published, but no GitHub release**: create it by hand with
   `gh release create v<version> --generate-notes --title v<version>`.
-- **Authentication error**: the workflow uses npm trusted publishing when it is
-  set up for `ixora-ai/agentos-sdk` and `publish.yml` on npmjs.com, and the
-  `NPM_TOKEN` secret otherwise. Check the trusted publisher fields, which are
-  case-sensitive, or the token's scope and expiry.
+- **Authentication error**: the workflow publishes with npm trusted
+  publishing, which npmjs.com accepts only from `publish.yml` in
+  `ixora-ai/agentos-sdk`. Check the package's trusted publisher settings, whose
+  fields are case-sensitive.
 
 ## Versioning
 

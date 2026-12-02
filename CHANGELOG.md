@@ -7,6 +7,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-02
+
+### Changed
+
+- Releases are published from CI with npm trusted publishing, which adds
+  provenance once the repository is public. No code changes.
+- Development dependencies upgraded to clear all `npm audit` findings: vitest
+  and `@vitest/coverage-v8` 5, `@arethetypeswrong/cli` 0.18, and patched
+  transitive packages. The published package's runtime dependencies had no
+  findings. CI now tests on Node 22 and 24, because vitest 5 needs Node 22.12
+  or later; Node 18 and 20 are past end-of-life.
+
 ## [0.9.0] - 2026-12-02
 
 ### Changed
@@ -392,7 +404,8 @@ Initial release of the AgentOS TypeScript SDK.
 - `prepublishOnly` validation hook
 - Node.js 18+ runtime compatibility
 
-[Unreleased]: https://github.com/ixora-ai/agentos-sdk/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/ixora-ai/agentos-sdk/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/ixora-ai/agentos-sdk/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.8.0...v0.9.0
 [0.7.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.6.2...v0.7.0
 [0.3.0]: https://github.com/ixora-ai/agentos-sdk/compare/v0.2.0...v0.3.0

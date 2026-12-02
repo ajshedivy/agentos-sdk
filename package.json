@@ -1,6 +1,6 @@
 {
   "name": "@ibm/agentos-sdk",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "TypeScript SDK for AgentOS HTTP API",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -53,16 +53,16 @@
     "url": "git+https://github.com/ixora-ai/agentos-sdk.git"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.17.0",
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^1.9.4",
     "@types/node": "^25.1.0",
-    "@vitest/coverage-v8": "^2.1.9",
+    "@vitest/coverage-v8": "^5.1.2",
     "openapi-typescript": "^7.10.1",
     "publint": "^0.2.12",
     "tsup": "^8.3.5",
     "tsx": "^4.21.0",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "eventsource-parser": "^3.0.6",

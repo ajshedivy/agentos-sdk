@@ -4,12 +4,9 @@ name: Release and Publish to NPM
 # The workflow checks, builds and publishes @ibm/agentos-sdk, then cuts the
 # GitHub release. See RELEASING.md.
 #
-# Authentication: npm tries trusted publishing (OIDC, needs id-token: write
-# and npm >= 11.5.1) first, and falls back to the NPM_TOKEN secret. The token
-# publishes the first release, because npm only accepts a trusted publisher
-# for a package that already exists. Once the trusted publisher for this
-# workflow is set on npmjs.com and one release has gone through it, remove the
-# NODE_AUTH_TOKEN line below and delete the NPM_TOKEN secret.
+# Authentication: npm trusted publishing (OIDC). npmjs.com trusts this
+# workflow file (publish.yml) in ixora-ai/agentos-sdk, so no npm token is
+# stored. That needs id-token: write and npm >= 11.5.1.
 
 on:
   push:
@@ -51,8 +48,6 @@ jobs:
 
       - name: Publish to NPM
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # Runs only after the publish succeeds. An existing release for this tag
       # makes `gh release create` fail, which surfaces the conflict.
